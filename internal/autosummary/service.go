@@ -105,12 +105,12 @@ func (s *Service) Process(ctx context.Context, jobID string) (err error) {
 		if cfg.APIKey == nil || *cfg.APIKey == "" {
 			return fmt.Errorf("OpenAI API key is not configured")
 		}
-		service = llm.NewOpenAIService(*cfg.APIKey, cfg.OpenAIBaseURL)
+		service = llm.NewOpenAIService(*cfg.APIKey, cfg.OpenAIBaseURL, cfg.TimeoutSeconds)
 	case "ollama":
 		if cfg.BaseURL == nil || *cfg.BaseURL == "" {
 			return fmt.Errorf("Ollama base URL is not configured")
 		}
-		service = llm.NewOllamaService(*cfg.BaseURL)
+		service = llm.NewOllamaService(*cfg.BaseURL, cfg.TimeoutSeconds)
 	default:
 		return fmt.Errorf("unsupported LLM provider: %s", cfg.Provider)
 	}
