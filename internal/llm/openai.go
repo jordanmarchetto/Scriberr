@@ -339,8 +339,13 @@ func (s *OpenAIService) GetContextWindow(ctx context.Context, model string) (int
 		return 16385, nil
 	case strings.HasPrefix(model, "gpt-3.5-turbo"):
 		return 16385, nil // Most recent gpt-3.5-turbo is 16k
+	case strings.HasPrefix(model, "qwen"):
+		return 32768, nil
 	default:
-		// Default fallback
-		return 4096, nil
+		// Unknown model (often a custom name from an OpenAI-compatible proxy): assume a
+		// modern 32k window rather than 4k, which made full-transcript chat requests
+		// fail for models that actually support far more. If the real model is
+		// smaller, the upstream API reports the overflow as an ordinary error.
+		return 32768, nil
 	}
 }
